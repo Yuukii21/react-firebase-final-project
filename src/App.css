@@ -66,33 +66,10 @@ body::after {
 .container {
   position: relative;
   z-index: 1;
-  text-align: center;
-  max-width: 560px;
+  max-width: 1100px;
   margin: 0 auto;
-  padding: 60px 24px 80px;
-}
-
-.container::before,
-.container::after {
-  content: '';
-  position: absolute;
-  border: 1px solid rgba(201, 168, 124, 0.25);
-  transform: rotate(45deg);
-  pointer-events: none;
-}
-
-.container::before {
-  width: 60px;
-  height: 60px;
-  top: 30px;
-  left: -10px;
-}
-
-.container::after {
-  width: 40px;
-  height: 40px;
-  top: 50px;
-  right: -10px;
+  padding: 60px 32px 80px;
+  text-align: center;
 }
 
 h1 {
@@ -120,11 +97,49 @@ h1 {
   to   { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.split-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 2px 1fr;
+  gap: 0 32px;
+  align-items: start;
+  text-align: left;
+}
+
+.divider {
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--latte) 15%,
+    var(--latte) 85%,
+    transparent
+  );
+  border-radius: 2px;
+  align-self: stretch;
+  min-height: 100%;
+}
+
+.panel {
+  background: transparent;
+}
+
+.panel-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: var(--espresso);
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1.5px solid var(--latte);
+}
+
 .input-section {
   display: flex;
   gap: 10px;
-  margin-bottom: 36px;
-  animation: fadeUp 0.6s 0.2s ease both;
+  margin-bottom: 16px;
   background: var(--warm-white);
   border: 1.5px solid var(--latte);
   border-radius: 16px;
@@ -136,11 +151,6 @@ h1 {
 .input-section:focus-within {
   border-color: var(--caramel);
   box-shadow: 0 6px 28px var(--shadow-hover);
-}
-
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(14px); }
-  to   { opacity: 1; transform: translateY(0); }
 }
 
 input {
@@ -187,22 +197,21 @@ button:active {
 .notes {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .note {
   background: var(--warm-white);
   border: 1.5px solid var(--latte);
   border-radius: 14px;
-  padding: 16px 18px;
+  padding: 14px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   box-shadow: 0 2px 12px var(--shadow);
   animation: fadeUp 0.35s ease both;
   transition: box-shadow 0.25s ease, transform 0.25s ease;
-  text-align: left;
 }
 
 .note:hover {
@@ -211,7 +220,7 @@ button:active {
 }
 
 .note p {
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   color: var(--espresso);
   font-weight: 400;
   line-height: 1.5;
@@ -238,9 +247,73 @@ button:active {
 }
 
 .empty-state {
-  margin-top: 20px;
   color: var(--caramel);
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   font-weight: 300;
   letter-spacing: 0.05em;
+  text-align: center;
+  margin-top: 8px;
+}
+
+.form-field {
+  background: var(--warm-white);
+  border: 1.5px solid var(--latte);
+  border-radius: 14px;
+  padding: 10px 16px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 12px var(--shadow);
+}
+
+.form-field label {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--caramel);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 4px;
+}
+
+.form-field input,
+.form-field select {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  color: var(--espresso);
+}
+
+.save-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--espresso);
+  color: var(--cream);
+  border: none;
+  border-radius: 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  margin: 4px 0 16px;
+  box-shadow: 0 4px 14px var(--shadow);
+  transition: background-color 0.25s ease, transform 0.15s ease;
+}
+
+.save-btn:hover {
+  background-color: var(--mocha);
+  transform: translateY(-1px);
+}
+
+.record-info p {
+  font-size: 0.92rem;
+  color: var(--espresso);
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.record-info span {
+  font-size: 0.78rem;
+  color: var(--mocha);
+  font-weight: 300;
 }
