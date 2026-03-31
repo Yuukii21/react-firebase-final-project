@@ -44,9 +44,8 @@ function App() {
   };
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     fetchNotes();
-  }, []);
+  }, [fetchNotes]);
 
   return (
     <div className="container">
